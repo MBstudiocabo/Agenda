@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MB Studio">
+<meta name="theme-color" content="#f7faf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121a13" media="(prefers-color-scheme: dark)">
+<title>MB Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" id="touchIcon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img id="logo" src="logo.png" alt="MB Studio">
+    <div id="logoMark" class="mark" hidden>M</div>
+    <div>
+      <div id="bizName" class="biz">Agenda</div>
+      <div id="todayLbl" class="sub"></div>
+    </div>
+  </div>
+  <div id="wxNow" class="wxnow"></div>
+</header>
+
+<main id="view" aria-live="polite"></main>
+
+<button id="fab" class="fab" data-act="newAppt" aria-label="Nueva cita">
+  <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <span>Cita</span>
+</button>
+
+<nav class="tabs" aria-label="Secciones">
+  <button data-act="tab" data-t="agenda" class="on">
+    <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agenda</button>
+  <button data-act="tab" data-t="clientas">
+    <svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17.2 14.3c2.3.3 3.8 1.9 4.3 4.7"/></svg>Clientas</button>
+  <button data-act="tab" data-t="avisos">
+    <svg viewBox="0 0 24 24"><path d="M4 18.5l1.2-3.6A8 8 0 1 1 8.6 18z"/><path d="M9 10.5h6M9 13.5h4"/></svg>Avisos<b id="badge" class="badge" hidden></b></button>
+  <button data-act="tab" data-t="resumen">
+    <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumen</button>
+  <button data-act="tab" data-t="ajustes">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button>
+</nav>
+
+<dialog id="sheet" class="sheet"><div id="sheetBody"></div></dialog>
+<dialog id="ask" class="ask"><div id="askBody"></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
